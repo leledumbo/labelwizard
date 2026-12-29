@@ -1,0 +1,21 @@
+# After changing this file or a template, press Reload in the app.
+
+# Label sizes in mm, WIDTHxHEIGHT, each with the templates offered for it.
+# A template is a pair of files in the templates/ folder:
+#   shipping  ->  templates/shipping.html and templates/shipping.yaml
+
+sizes:
+  100x150:
+    - shipping
+    - text
+
+  80x50:
+    - shipping-small
+    - text
+
+  50x30:
+    - text
+
+# Chrome, Chromium, Edge or Brave is used to make the PDF. It is found
+# automatically; fill in the full path only if that fails.
+browser: ""

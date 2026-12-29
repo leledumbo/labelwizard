@@ -1,0 +1,27 @@
+# Fields of shipping.html, in form order. The options are described in README.md.
+
+receiver_name:
+  type: text
+receiver_address:
+  type: text
+  lines: 3
+receiver_phone:
+  type: text
+
+sender_name:
+  type: text
+  remember: true
+sender_address:
+  type: text
+  lines: 3
+  remember: true
+sender_phone:
+  type: text
+  remember: true
+
+items:
+  type: table
+  columns:
+    item:
+    quantity:
+      default: 1

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font-family: Arial, "Liberation Sans", sans-serif; line-height: 1.2; }
+  .people { display: flex; border: 0.3mm solid #000; margin-bottom: 0.4em; }
+  .people > div { padding: 0.25em 0.4em; }
+  .receiver { flex: 3; border-right: 0.3mm solid #000; }
+  .sender { flex: 2; }
+  .items { border: 0.3mm solid #000; padding: 0.25em 0.4em; box-decoration-break: clone; }
+  .head, .name { font-weight: bold; }
+  .item { break-inside: avoid; }
+</style>
+</head>
+<body data-margin="2" data-min-pt="6" data-max-pt="12">
+  <div class="people">
+    <div class="receiver">
+      <div class="head">Penerima:</div>
+      <div class="name">{{receiver_name}}</div>
+      <div>{{receiver_address}}</div>
+      <div>{{receiver_phone}}</div>
+    </div>
+    <div class="sender">
+      <div class="head">Pengirim:</div>
+      <div class="name">{{sender_name}}</div>
+      <div>{{sender_address}}</div>
+      <div>{{sender_phone}}</div>
+    </div>
+  </div>
+  <div class="items">
+    <div class="head">Isi:</div>
+    {{#items}}<div class="item">{{item}} x{{quantity}}</div>
+    {{/items}}
+  </div>
+</body>
+</html>

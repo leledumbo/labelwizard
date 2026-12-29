@@ -1,0 +1,127 @@
+object MainForm: TMainForm
+  Left = 300
+  Height = 720
+  Top = 100
+  Width = 560
+  Caption = 'Label Wizard'
+  ClientHeight = 720
+  ClientWidth = 560
+  Constraints.MinHeight = 360
+  Constraints.MinWidth = 480
+  Position = poScreenCenter
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  object TopPanel: TPanel
+    Left = 0
+    Height = 84
+    Top = 0
+    Width = 560
+    Align = alTop
+    AutoSize = True
+    BevelOuter = bvNone
+    ChildSizing.LeftRightSpacing = 10
+    ChildSizing.TopBottomSpacing = 10
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.VerticalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 3
+    TabOrder = 0
+    object SizeLabel: TLabel
+      Caption = 'Label size (mm)'
+    end
+    object TemplateLabel: TLabel
+      Caption = 'Template'
+    end
+    object ReloadButton: TButton
+      AutoSize = True
+      Caption = 'Reload'
+      Hint = 'Read config.yaml and the templates again'
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = ReloadButtonClick
+      TabOrder = 2
+    end
+    object SizeCombo: TComboBox
+      Width = 160
+      DropDownCount = 20
+      Style = csDropDownList
+      OnChange = SizeComboChange
+      TabOrder = 0
+    end
+    object TemplateCombo: TComboBox
+      Width = 160
+      DropDownCount = 20
+      Style = csDropDownList
+      OnChange = TemplateComboChange
+      TabOrder = 1
+    end
+    object ConfigButton: TButton
+      AutoSize = True
+      Caption = 'Edit config'
+      Hint = 'Open config.yaml to add sizes'
+      ParentShowHint = False
+      ShowHint = True
+      OnClick = ConfigButtonClick
+      TabOrder = 3
+    end
+  end
+  object FieldsBox: TScrollBox
+    Left = 0
+    Height = 560
+    Top = 84
+    Width = 560
+    HorzScrollBar.Visible = False
+    VertScrollBar.Tracking = True
+    Align = alClient
+    BorderStyle = bsNone
+    TabOrder = 1
+  end
+  object BottomPanel: TPanel
+    Left = 0
+    Height = 50
+    Top = 670
+    Width = 560
+    Align = alBottom
+    AutoSize = True
+    BevelOuter = bvNone
+    TabOrder = 2
+    object StatusLabel: TLabel
+      Align = alClient
+      BorderSpacing.Around = 10
+      Layout = tlCenter
+      ShowAccelChar = False
+      WordWrap = True
+    end
+    object PreviewButton: TButton
+      Left = 300
+      Align = alRight
+      AutoSize = True
+      BorderSpacing.Around = 10
+      Caption = '&Preview'
+      Constraints.MinWidth = 100
+      OnClick = PreviewButtonClick
+      TabOrder = 0
+    end
+    object SaveButton: TButton
+      Left = 450
+      Align = alRight
+      AutoSize = True
+      BorderSpacing.Around = 10
+      Caption = '&Save PDF...'
+      Constraints.MinWidth = 100
+      Default = False
+      OnClick = SaveButtonClick
+      TabOrder = 1
+    end
+  end
+  object SaveDialog: TSaveDialog
+    DefaultExt = '.pdf'
+    Filter = 'PDF|*.pdf'
+    Options = [ofOverwritePrompt, ofPathMustExist, ofEnableSizing, ofViewDetail]
+    Title = 'Save label'
+    Left = 48
+    Top = 144
+  end
+end

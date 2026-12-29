@@ -1,0 +1,7 @@
+# Fields of text.html, in form order. The options are described in README.md.
+
+title:
+  type: text
+text:
+  type: text
+  lines: 3

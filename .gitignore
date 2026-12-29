@@ -1,0 +1,13 @@
+# Build output
+/lib/
+/bin/labelwizard
+/bin/labelwizard.exe
+/bin/labelwizard.dbg
+
+# Lazarus
+*.lps
+backup/
+
+# Personal data: remembered sender details and saved labels
+/bin/remembered.json
+*.pdf
